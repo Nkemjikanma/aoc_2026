@@ -7,8 +7,8 @@ pub fn run() {
     let mut number_stats = HashMap::new();
 
     // Create list from string input and update values into hashmap
-    input.split("\n").for_each(|n| {
-        let num_count = number_stats.entry(n.to_string()).or_insert(1);
+    input.lines().for_each(|n| {
+        let num_count = number_stats.entry(n.to_string()).or_insert(0);
         *num_count += 1;
     });
 
@@ -29,27 +29,17 @@ pub fn run() {
 }
 
 fn part1(input: &[(String, i32)]) -> u64 {
-    // get last 3 values
-    let top3_values = input[input.len() - 3..].to_vec();
-
-    let mut prod = 1;
-    for item in top3_values {
-        let num = item.0.parse::<u64>().unwrap();
-        prod *= num;
-    }
-
-    prod
+    // get last 3 values and their prod
+    input[input.len() - 3..]
+        .iter()
+        .map(|(n, _)| n.parse::<u64>().unwrap())
+        .product()
 }
 
 fn part2(input: &[(String, i32)]) -> u64 {
     // get first 3 values
-    let bottom3_values = input[..3].to_vec();
-
-    let mut prod = 1;
-    for item in bottom3_values {
-        let num = item.0.parse::<u64>().unwrap();
-        prod *= num;
-    }
-
-    prod
+    input[..3]
+        .iter()
+        .map(|(n, _)| n.parse::<u64>().unwrap())
+        .product()
 }
