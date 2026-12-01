@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 pub fn run() {
     // Get input
-    let input = std::fs::read_to_string("inputs/day_1_rusty_shed.txt").expect("missing input");
+    let input = std::fs::read_to_string("inputs/day_1_dusty_shed.txt").expect("missing input");
 
     // Create hashmap for number:freq
     let mut number_stats = HashMap::new();
@@ -44,8 +44,6 @@ fn part1(input: &[(String, i32)]) -> u64 {
 fn part2(input: &[(String, i32)]) -> u64 {
     // get first 3 values
     let bottom3_values = input[..3].to_vec();
-
-    println!("{:?}", bottom3_values);
 
     let mut prod = 1;
     for item in bottom3_values {
